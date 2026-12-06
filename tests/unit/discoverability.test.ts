@@ -514,6 +514,18 @@ describe("agent discoverability", () => {
     expect(missing).toEqual([]);
   });
 
+  it("public value proposition makes no unverifiable superlative claims", async () => {
+    const { VALUE_PROP } = await import("../../src/brand/tokens");
+    const mcpDesc = readFileSync(new URL("../../src/lib/mcp-desc.ts", import.meta.url), "utf8");
+    const llmsRes = await call("/llms.txt");
+    const live = await llmsRes.text();
+    const banned = /highest[- ]quality|lowest[- ]latency|perfectly structured/i;
+    expect(VALUE_PROP).not.toMatch(banned);
+    expect(mcpDesc).not.toMatch(banned);
+    expect(live).not.toMatch(banned);
+    expect(readFileSync(new URL("../../llms.txt", import.meta.url), "utf8")).not.toMatch(banned);
+  });
+
   it("repository-root llms.txt follows the v2 file-list format and names every MCP tool", async () => {
     const registered = await listedMcpToolNames();
     const { VALUE_PROP } = await import("../../src/brand/tokens");

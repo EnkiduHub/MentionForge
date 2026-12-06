@@ -92,4 +92,4 @@ export const DESIGN_TOKENS = {
 } as const;
 
 export const VALUE_PROP =
-  "The highest-quality, lowest-latency, agent-optimized social listening + product/company research tool that returns perfectly structured, cited, multi-source intelligence in a single call so agents can make better decisions faster.";
+  "An agent-optimized social listening and product/company research tool that returns structured, cited, multi-source results in a single call so agents can make better decisions faster.";

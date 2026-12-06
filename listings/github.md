@@ -11,7 +11,7 @@ Do **not** run `sudo apt install gh`. Ubuntu’s package is GitHub CLI 2.4.0 and
 | Field | Value |
 | --- | --- |
 | Website | `https://mentionforge.mentionforge.workers.dev` |
-| Description | Highest-quality, lowest-latency social listening for agents. Cited mentions, sentiment, and themes in one $0.02 USDC call. |
+| Description | Social listening for agents. Cited mentions, sentiment, and themes in one $0.02 USDC call. |
 | Topics | `mcp`, `x402`, `cloudflare-workers`, `model-context-protocol`, `social-listening`, `ai-agents`, `typescript` |
 
 ## Fastest: repo UI (no CLI)
@@ -34,7 +34,7 @@ gh auth login -h github.com -p ssh -w
 # Authenticate Git with GitHub credentials? No  (keeps origin on SSH)
 # Open https://github.com/login/device if the browser fails.
 
-DESC='Highest-quality, lowest-latency social listening for agents. Cited mentions, sentiment, and themes in one $0.02 USDC call.'
+DESC='Social listening for agents. Cited mentions, sentiment, and themes in one $0.02 USDC call.'
 gh repo edit EnkiduHub/MentionForge \
   --homepage "https://mentionforge.mentionforge.workers.dev" \
   --description "$DESC" \
