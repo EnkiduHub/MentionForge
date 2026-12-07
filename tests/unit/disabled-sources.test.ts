@@ -168,4 +168,27 @@ describe("DISABLED_SOURCES", () => {
     });
     expect(seen).toEqual([]);
   });
+
+  it("does not suggest reddit when only x is requested and both are turned off", async () => {
+    const seen: string[] = [];
+    setGlobalFetch(async (input) => {
+      const url = String(input instanceof Request ? input.url : input);
+      seen.push(url);
+      throw new Error(`unexpected fetch ${url}`);
+    });
+    await expect(
+      runResearch(
+        mockEnv({ DISABLED_SOURCES: "x,reddit" }),
+        parseResearchInput({ query: "ForgeCo", platforms: ["x"] }),
+        "req",
+        executionCtx(),
+      ),
+    ).rejects.toMatchObject({
+      code: "SOURCE_UNAVAILABLE",
+      message: "Requested sources are turned off: x.",
+      hint: "x was not searched because that source is turned off. A zero count for it is not an empty window. Retry this question with platforms set to web, reviews, news. Do not retry the same platforms. Nothing was charged.",
+      details: { reason: "sources_disabled", sources_disabled: ["x"], retry_platforms: ["web", "reviews", "news"] },
+    });
+    expect(seen).toEqual([]);
+  });
 });

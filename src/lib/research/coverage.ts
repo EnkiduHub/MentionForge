@@ -56,12 +56,19 @@ export function applyCoverage<T extends CoverageCarrier>(
 /**
  * Tool error for a request whose every platform is turned off.
  * The hint names the `platforms` values to send next so the model can retry
- * with adjusted parameters (MCP tool execution errors). Nothing is charged:
- * this throws before trial consumption and before settlement.
+ * with adjusted parameters (MCP tool execution errors). `turnedOff` is every
+ * platform disabled in this environment; none of them is offered as a retry.
+ * Nothing is charged: this throws before trial consumption and before settlement.
  */
-export function disabledSourcesError(disabled: readonly Platform[], requestId: string): AgentError {
+export function disabledSourcesError(
+  disabled: readonly Platform[],
+  requestId: string,
+  turnedOff: Iterable<Platform> = disabled,
+): AgentError {
   const skipped = [...disabled].sort();
-  const retry = PLATFORMS.filter((id) => !skipped.includes(id));
+  // Never suggest a platform this deployment has turned off, even if it was not requested.
+  const off = new Set<Platform>([...skipped, ...turnedOff]);
+  const retry = PLATFORMS.filter((id) => !off.has(id));
   const note = coverageNote(skipped) ?? "Requested sources are turned off.";
   const hint = retry.length
     ? `${note} Retry this question with platforms set to ${retry.join(", ")}. Do not retry the same platforms. Nothing was charged.`
