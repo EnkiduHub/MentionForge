@@ -71,7 +71,7 @@ async function gather(env: Env, req: ResearchRequest, requestId: string): Promis
   const enabled = [...wanted].filter((p) => !disabled.has(p));
 
   if (wanted.size > 0 && enabled.length === 0) {
-    throw disabledSourcesError(sourcesDisabled, requestId);
+    throw disabledSourcesError(sourcesDisabled, requestId, disabled);
   }
 
   const jobs: Array<() => Promise<SourceResult>> = [];

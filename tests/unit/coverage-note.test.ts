@@ -43,6 +43,17 @@ describe("coverage note", () => {
     expect(none.details.retry_platforms).toEqual([]);
   });
 
+  it("never offers a platform the environment turned off, even when it was not requested", () => {
+    const err = disabledSourcesError(["x"], "req-3", new Set(["x", "reddit"] as const));
+    expect(err.details).toEqual({
+      reason: "sources_disabled",
+      sources_disabled: ["x"],
+      retry_platforms: ["web", "reviews", "news"],
+    });
+    expect(err.hint).toContain("platforms set to web, reviews, news.");
+    expect(err.hint).not.toMatch(/reddit/);
+  });
+
   it("backfills a cached brief that predates coverage_note and keeps the note in a compact summary", () => {
     const cached = {
       query: "ForgeCo",
